@@ -8,11 +8,21 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
-- README: a badge shows Obsidian 1.14.4, the version the library is developed with (#2).
+- No additions yet
 
 ### Changed
 
 - No changes yet
+
+### Fixed
+
+- No fixes yet
+
+## [1.1.2] - 2026-12-30
+
+### Added
+
+- README: a badge shows Obsidian 1.14.4, the version the library is developed with (#2).
 
 ### Fixed
 

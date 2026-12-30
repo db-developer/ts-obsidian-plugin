@@ -50,16 +50,27 @@ export abstract class AbstractObsidianPluginWithSettings<TSettings extends objec
   /**
    * Creates a new plugin base instance.
    *
-   * This constructor simply forwards the provided application context and
-   * plugin manifest to Obsidian’s {@link Plugin} base class. All settings-related
-   * initialization is deferred to explicit lifecycle methods such as
-   * {@link loadSettings}.
+   * This constructor forwards the provided application context and plugin
+   * manifest to Obsidian’s {@link Plugin} base class and defines the read-only
+   * accessor {@link settings}. Loading the settings is deferred to explicit
+   * lifecycle methods such as {@link loadSettings}.
    *
    * @param app - The active Obsidian application instance.
    * @param manifest - The plugin manifest describing id, version, and metadata.
    */
   protected constructor(app: App, manifest: PluginManifest) {
     super(app, manifest);
+
+    /*
+     * Plugin declares "settings" as a property since Obsidian 1.13.0, and
+     * TypeScript does not allow a getter in the class to override it (TS2611).
+     * Without a setter, the settings object cannot be replaced.
+     */
+    Object.defineProperty(this, "settings", {
+      configurable: true,
+      enumerable:   false,
+      get:          () => this._settings
+    });
   }
 
   /**
@@ -72,12 +83,10 @@ export abstract class AbstractObsidianPluginWithSettings<TSettings extends objec
    * Consumers should assume that settings are only fully initialized after
    * {@link loadSettings} has completed.
    *
-   * @returns The current settings object. Its properties are mutable,
-   *          but the object reference cannot be replaced externally.
+   * The constructor defines this property as an accessor. Its properties are
+   * mutable, but the object reference cannot be replaced externally.
    */
-  get settings(): TSettings {
-    return this._settings;
-  }
+  declare readonly settings: TSettings;
 
   /**
    * Returns a fully populated default settings object.

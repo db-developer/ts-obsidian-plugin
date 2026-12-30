@@ -53,6 +53,38 @@ describe(
         }).toThrow();
       });
 
+      test("Getter should belong to the instance, without a setter, and stay hidden", () => {
+        const mockApp = {} as App;
+        const mockManifest = { id: "test-plugin", name: "Test", version: "1.0.0" } as PluginManifest;
+
+        const instance = new TestPlugin(mockApp, mockManifest);
+        const descriptor = Object.getOwnPropertyDescriptor(instance, "settings");
+
+        expect(typeof descriptor?.get).toBe("function");
+        expect(descriptor?.set).toBeUndefined();
+        expect(descriptor?.enumerable).toBe(false);
+      });
+
+      test("Getter should win over a value that the base class assigns", () => {
+        const mockApp = {} as App;
+        const mockManifest = { id: "test-plugin", name: "Test", version: "1.0.0" } as PluginManifest;
+
+        // Simulates a version of Obsidian whose Plugin defines the property itself
+        const base = Object.getPrototypeOf(AbstractObsidianPluginWithSettings) as object;
+        class PluginWithValue {
+          settings: unknown = "value of the base class";
+        }
+        Object.setPrototypeOf(AbstractObsidianPluginWithSettings, PluginWithValue);
+
+        try {
+          const instance = new TestPlugin(mockApp, mockManifest);
+
+          expect(instance.settings).toBe((instance as any)._settings);
+        } finally {
+          Object.setPrototypeOf(AbstractObsidianPluginWithSettings, base);
+        }
+      });
+
       test("Properties of settings can be modified", () => {
         const mockApp = {} as App;
         const mockManifest = { id: "test-plugin", name: "Test", version: "1.0.0" } as PluginManifest;

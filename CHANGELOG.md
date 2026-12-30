@@ -16,7 +16,7 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
-- No fixes yet
+- `settings` of `AbstractObsidianPluginWithSettings` no longer causes the type error TS2611 with the types of Obsidian 1.13.0 and later. The behavior stays the same (#6).
 
 ## [1.1.1] - 2026-01-09
 

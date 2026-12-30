@@ -3,6 +3,7 @@
 [![jsdoc](https://img.shields.io/static/v1?label=jsdoc&message=%20api%20&color=blue)](https://jsdoc.app/)
 ![Build & Test](https://github.com/db-developer/ts-obsidian-plugin/actions/workflows/ci.yml/badge.svg)
 [![codecov](https://codecov.io/gh/db-developer/ts-obsidian-plugin/branch/master/graph/badge.svg)](https://codecov.io/gh/db-developer/ts-obsidian-plugin)
+[![Obsidian>=1.14.4](https://img.shields.io/badge/Obsidian-%3E%3D1.14.4-7C4DFF)](https://obsidian.md)
 
 [BOTTOM](#typeScript-interfaces) [CHANGELOG](CHANGELOG.md) [LICENSE](LICENSE) [ROADMAP](ROADMAP.md)
 
